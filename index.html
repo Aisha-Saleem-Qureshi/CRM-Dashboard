@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora CRM — Enterprise Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div id="loginScreen">
+      <div class="login-card">
+        <div class="login-visual">
+          <div class="brand">Nexora <span>CRM</span></div>
+          <div class="pipeline">
+            <div class="stage">
+              <div class="thread-col">
+                <div class="thread-dot"></div>
+                <div class="thread-line"></div>
+              </div>
+              <div class="stage-text">
+                <b>Lead Comes In</b>New contact from website form
+              </div>
+            </div>
+            <div class="stage">
+              <div class="thread-col">
+                <div class="thread-dot"></div>
+                <div class="thread-line"></div>
+              </div>
+              <div class="stage-text">
+                <b>Contacted</b>Sales team made the call
+              </div>
+            </div>
+            <div class="stage">
+              <div class="thread-col">
+                <div class="thread-dot"></div>
+                <div class="thread-line"></div>
+              </div>
+              <div class="stage-text"><b>Deal Created</b>Proposal sent</div>
+            </div>
+            <div class="stage">
+              <div class="thread-col"><div class="thread-dot"></div></div>
+              <div class="stage-text">
+                <b>Became Customer</b>Purchase completed
+              </div>
+            </div>
+          </div>
+          <div class="quote">
+            "Every customer is a relationship — Nexora keeps it connected from
+            start to finish."
+          </div>
+        </div>
+        <div class="login-form-wrap">
+          <h1>Welcome back 👋</h1>
+          <div class="sub">Choose a role and sign in to your CRM dashboard</div>
+          <div class="login-error" id="loginError">
+            Invalid email or password — please try again.
+          </div>
+          <form id="loginForm">
+            <div class="field">
+              <label>Role</label>
+              <select class="field-select" id="loginRole">
+                <option value="admin">Administrator</option>
+                <option value="manager">Sales Manager</option>
+                <option value="agent">Sales Agent</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Email Address</label
+              ><input
+                type="email"
+                id="loginEmail"
+                value="aisha@nexora.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label>Password</label
+              ><input
+                type="password"
+                id="loginPass"
+                value="admin123"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Sign In →</button>
+          </form>
+          <div class="login-hint">
+            Demo password for every role: <b>admin123</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= APP ================= -->
+    <div id="app">
+      <div class="shell">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+          <div class="brand">
+            <div class="dot"></div>
+            Nexora <span>CRM</span>
+          </div>
+          <div class="nav-group" id="navGroup">
+            <div
+              class="nav-item active"
+              data-view="dashboard"
+              data-roles="admin,manager,agent"
+            >
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                />
+              </svg>
+              Dashboard
+            </div>
+            <div
+              class="nav-item"
+              data-view="customers"
+              data-roles="admin,manager,agent"
+            >
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1a4 4 0 100-8 4 4 0 000 8zm6 3a4 4 0 100-8"
+                />
+              </svg>
+              Customers
+            </div>
+            <div class="nav-item" data-view="sales" data-roles="admin,manager">
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14"
+                />
+              </svg>
+              Sales Reports
+            </div>
+            <div
+              class="nav-item"
+              data-view="analytics"
+              data-roles="admin,manager"
+            >
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M20.488 9H15V3.512A9.024 9.024 0 0120.488 9z"
+                />
+              </svg>
+              Analytics
+            </div>
+            <div
+              class="nav-item"
+              data-view="calendar"
+              data-roles="admin,manager,agent"
+            >
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18" />
+              </svg>
+              Calendar
+            </div>
+            <div class="nav-item" data-view="admin" data-roles="admin">
+              <svg
+                class="nav-ico"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 15a3 3 0 100-6 3 3 0 000 6z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.36.14.68.36 1 .6.32.24.6.51.6.9V12a2 2 0 110 4"
+                />
+              </svg>
+              Admin & Contact
+            </div>
+          </div>
+          <div class="sidebar-foot">
+            <div class="role-switch">
+              <label>Current Role</label>
+              <select class="field-select" id="roleSwitch">
+                <option value="admin">Administrator</option>
+                <option value="manager">Sales Manager</option>
+                <option value="agent">Sales Agent</option>
+              </select>
+            </div>
+            <div class="user-chip">
+              <div class="avatar" id="userAvatar">AQ</div>
+              <div class="who">
+                <b id="userName">Aisha Qureshi</b
+                ><span id="userRoleLabel">Administrator</span>
+              </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Log Out</button>
+          </div>
+        </div>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <div class="main">
+          <!-- Persistent app header: search + notifications -->
+          <div class="app-header">
+            <button
+              class="icon-btn mobile-menu-btn"
+              id="mobileMenuBtn"
+              title="Menu"
+              aria-label="Open menu"
+            >
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+            <div class="search-wrap">
+              <div class="search-box" id="searchBoxTrigger">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M21 21l-4.3-4.3" />
+                </svg>
+                <input
+                  type="text"
+                  id="globalSearch"
+                  placeholder="Search customers, transactions... (Advanced Search)"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="header-actions">
+              <button
+                class="icon-btn theme-toggle"
+                id="themeToggleBtn"
+                title="Toggle dark / light theme"
+              >
+                <svg
+                  class="icon-sun"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path
+                    stroke-linecap="round"
+                    d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.55 1.55M18.25 18.25l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.55-1.55M18.25 5.75l1.55-1.55"
+                  />
+                </svg>
+                <svg
+                  class="icon-moon"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20.5 14.5A8.5 8.5 0 119.5 3.5a7 7 0 0011 11z"
+                  />
+                </svg>
+              </button>
+              <div class="notif-wrap">
+                <button class="icon-btn" id="notifBtn">
+                  <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                    />
+                  </svg>
+                  <span class="notif-badge" id="notifBadge">3</span>
+                </button>
+                <div class="notif-panel" id="notifPanel">
+                  <div class="notif-panel-head">
+                    <b>Notifications</b>
+                    <button id="markAllReadBtn">Mark all read</button>
+                  </div>
+                  <div id="notifList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== DASHBOARD VIEW ===== -->
+          <div class="view active" id="view-dashboard">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Overview</div>
+                <h1>Welcome, <span id="dashUserName">Aisha</span> 👋</h1>
+              </div>
+              <div class="topbar-right">
+                <button class="btn-accent" id="openAddCustomerBtn1">
+                  + Add New Customer
+                </button>
+              </div>
+            </div>
+
+            <div class="stat-grid" id="dashStatGrid">
+              <div class="skel-card"></div>
+              <div class="skel-card"></div>
+              <div class="skel-card"></div>
+              <div class="skel-card"></div>
+            </div>
+
+            <div class="dash-grid">
+              <div class="card">
+                <h3>Monthly Sales Trend</h3>
+                <div class="card-sub">Last 8 months performance</div>
+                <div class="chart-wrap">
+                  <canvas id="dashSalesChart"></canvas>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Customer Pipeline</h3>
+                <div class="card-sub">Current status by stage</div>
+                <div class="pipeline-mini" id="pipelineMini"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Recent Customers</h3>
+              <div class="card-sub">
+                Latest customers added <span id="dataSourceNoteDash"></span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Company</th>
+                      <th>Status</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentCustomersTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== CUSTOMERS VIEW ===== -->
+          <div class="view" id="view-customers">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Customers</div>
+                <h1>Customer Management</h1>
+              </div>
+              <div class="topbar-right">
+                <button class="btn-accent" id="openAddCustomerBtn2">
+                  + Add New Customer
+                </button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-toolbar">
+                <div class="search-box" style="max-width: 320px">
+                  <svg
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="7" />
+                    <path stroke-linecap="round" d="M21 21l-4.3-4.3" />
+                  </svg>
+                  <input
+                    type="text"
+                    id="customerSearch"
+                    placeholder="Search by name or company..."
+                  />
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center">
+                  <select
+                    class="field-select"
+                    id="customerStatusFilter"
+                    style="width: auto; padding: 9px 12px; font-size: 13px"
+                  >
+                    <option value="">All Statuses</option>
+                    <option value="new">New Lead</option>
+                    <option value="active">Active</option>
+                    <option value="lost">Lost</option>
+                  </select>
+                  <div style="font-size: 12.5px; color: var(--muted)">
+                    Total: <b id="customerCount" class="mono">0</b>
+                  </div>
+                </div>
+              </div>
+              <div class="api-note" id="apiNoteCustomers"></div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-key="name">Name</th>
+                      <th class="sortable" data-key="company">Company</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th class="sortable" data-key="status">Status</th>
+                      <th class="sortable" data-key="amount">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== SALES VIEW ===== -->
+          <div class="view" id="view-sales">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Sales</div>
+                <h1>Sales Overview</h1>
+              </div>
+            </div>
+            <div class="filter-pills">
+              <button class="pill active" data-range="8">Last 8 Months</button>
+              <button class="pill" data-range="4">Last Quarter</button>
+              <button class="pill" data-range="12">Full Year</button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card growth">
+                <div class="stat-label">Total Sales</div>
+                <div class="stat-value mono">Rs 4.82L</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Average Deal Size</div>
+                <div class="stat-value mono">Rs 19.5K</div>
+              </div>
+              <div class="stat-card growth">
+                <div class="stat-label">Best Month</div>
+                <div class="stat-value mono">July</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Active Deals</div>
+                <div class="stat-value mono">34</div>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom: 18px">
+              <h3>Sales Chart</h3>
+              <div class="card-sub">
+                Monthly revenue — amount in thousands (K)
+              </div>
+              <div class="chart-wrap" style="height: 320px">
+                <canvas id="salesMainChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Recent Transactions</h3>
+              <div class="api-note" id="apiNoteTransactions"></div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Product / Service</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== ANALYTICS VIEW ===== -->
+          <div class="view" id="view-analytics">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Analytics</div>
+                <h1>Business Analytics</h1>
+              </div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-label">Avg Deal Cycle</div>
+                <div class="stat-value mono">14 days</div>
+              </div>
+              <div class="stat-card growth">
+                <div class="stat-label">Top Performer</div>
+                <div class="stat-value mono">Sara Fatima</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Churn Rate</div>
+                <div class="stat-value mono">4.2%</div>
+              </div>
+              <div class="stat-card growth">
+                <div class="stat-label">Lead-to-Customer</div>
+                <div class="stat-value mono">31%</div>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <div class="card">
+                <h3>Customer Status Distribution</h3>
+                <div class="card-sub">Current pipeline ratio</div>
+                <div class="chart-wrap">
+                  <canvas id="statusDonutChart"></canvas>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Team Performance</h3>
+                <div class="card-sub">Deals closed per agent</div>
+                <div class="chart-wrap">
+                  <canvas id="teamBarChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Revenue Trend</h3>
+              <div class="card-sub">Last 8 months</div>
+              <div class="chart-wrap" style="height: 260px">
+                <canvas id="revenueTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== CALENDAR VIEW ===== -->
+          <div class="view" id="view-calendar">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Calendar</div>
+                <h1>Meetings & Follow-ups</h1>
+              </div>
+            </div>
+            <div class="dash-grid dash-grid-cal">
+              <div class="card">
+                <div class="cal-head">
+                  <button class="icon-btn" id="calPrev">‹</button>
+                  <h3 id="calMonthLabel">August 2026</h3>
+                  <button class="icon-btn" id="calNext">›</button>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+              </div>
+              <div class="card">
+                <h3>Events for Selected Day</h3>
+                <div class="card-sub" id="calSelectedDateLabel">
+                  Select a day
+                </div>
+                <div id="calEventsList" class="cal-events-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== ADMIN / CONTACT VIEW ===== -->
+          <div class="view" id="view-admin">
+            <div class="topbar">
+              <div>
+                <div class="section-eyebrow">Administration</div>
+                <h1>Admin & Contact</h1>
+              </div>
+            </div>
+            <div class="admin-grid">
+              <div class="card">
+                <h3>Team Members & Role Management</h3>
+                <div class="card-sub">
+                  Access and role management (Role-Based Access)
+                </div>
+                <div class="role-list" id="teamRoleList"></div>
+              </div>
+              <div class="card">
+                <h3>System Settings</h3>
+                <div class="card-sub">General CRM configuration</div>
+                <div class="field">
+                  <label>Company Name</label
+                  ><input type="text" value="Nexora Enterprises" />
+                </div>
+                <div class="field">
+                  <label>Time Zone</label
+                  ><select class="field-select">
+                    <option>Pakistan Standard Time (PKT)</option>
+                    <option>Gulf Standard Time (GST)</option>
+                    <option>UTC</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Currency</label
+                  ><select class="field-select">
+                    <option>PKR — Pakistani Rupee</option>
+                    <option>USD — US Dollar</option>
+                  </select>
+                </div>
+                <button
+                  class="btn-accent"
+                  style="width: 100%; justify-content: center"
+                  id="saveSettingsBtn"
+                >
+                  Save Settings
+                </button>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 18px">
+              <h3>Contact Us</h3>
+              <div class="card-sub">
+                Send a message to our support team — we usually respond within
+                24 hours
+              </div>
+              <form id="contactForm">
+                <div class="admin-grid" style="margin-bottom: 0">
+                  <div class="field">
+                    <label>Your Name</label
+                    ><input
+                      type="text"
+                      placeholder="Enter your name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label>Email</label
+                    ><input
+                      type="email"
+                      placeholder="you@company.com"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Subject</label
+                  ><select class="field-select">
+                    <option>Technical Issue</option>
+                    <option>Billing Question</option>
+                    <option>Feature Request</option>
+                    <option>General Inquiry</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Message</label
+                  ><textarea
+                    class="textarea"
+                    placeholder="Write your message here..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn-accent">Send Message →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADD CUSTOMER MODAL ===== -->
+    <div class="modal-overlay" id="addCustomerModal">
+      <div class="modal">
+        <h2>Add New Customer</h2>
+        <div class="modal-sub">
+          Enter details — this will be added to the list and dashboard
+          immediately
+        </div>
+        <form id="addCustomerForm">
+          <div class="field">
+            <label>Full Name</label
+            ><input
+              type="text"
+              id="ncName"
+              placeholder="e.g. Ali Hassan"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Company</label
+            ><input
+              type="text"
+              id="ncCompany"
+              placeholder="e.g. Hassan Traders"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Email</label
+            ><input
+              type="email"
+              id="ncEmail"
+              placeholder="ali@company.com"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Phone Number</label
+            ><input
+              type="text"
+              id="ncPhone"
+              placeholder="+92 300 1234567"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Status</label
+            ><select class="field-select" id="ncStatus">
+              <option value="new">New Lead</option>
+              <option value="active" selected>Active Customer</option>
+              <option value="lost">Lost</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Expected/Total Amount (Rs)</label
+            ><input type="number" id="ncAmount" placeholder="15000" required />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" id="cancelAddCustomer">
+              Cancel
+            </button>
+            <button type="submit" class="btn-accent">Add Customer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <div class="dot"></div>
+      <span id="toastMsg">Saved</span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/rbac.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
